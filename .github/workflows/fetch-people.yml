@@ -1,0 +1,46 @@
+name: Fetch people data (KOSIS)
+
+# Manual only for now. Following Gall's Law, a schedule is added once a manual run
+# has worked and its output has been checked by a person.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Tests
+        run: python -m unittest discover tests
+      - name: Fetch internal migration table
+        id: fetch
+        continue-on-error: true
+        env:
+          KOSIS_API_KEY: ${{ secrets.KOSIS_API_KEY }}
+        run: |
+          set -o pipefail
+          python pipeline/fetch_kosis.py kosis_migration_od 2>&1 | tee fetch.log
+      - name: Show what KOSIS returned
+        if: always()
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat fetch.log >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit data if it changed
+        # The raw response is kept even when normalising stops, so the config
+        # can be corrected from the publisher's own answer.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/people/ data/raw/ 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Fetch KOSIS internal migration table"
+          git push
+      - name: Fail if the fetch did not finish
+        if: steps.fetch.outcome == 'failure'
+        run: exit 1

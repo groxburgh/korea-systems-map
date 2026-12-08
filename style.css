@@ -1,0 +1,92 @@
+:root {
+  --surface-1: #ffffff;
+  --surface-2: #f6f6f4;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --line: #d9d9d9;
+  --neutral: #efefef;
+  --gain: #1757ac;
+  --loss: #b3282a;
+  --arc: #191919;
+  --warn-bg: #fff3d6;
+  --warn-ink: #5c3d00;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --line: #3a3a3a;
+    --neutral: #383838;
+    --gain: #519ced;
+    --loss: #eb6263;
+    --arc: #efefef;
+    --warn-bg: #3d2c00;
+    --warn-ink: #ffe2a3;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface-1);
+  color: var(--text-primary);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+.viz-root { max-width: 1180px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 24px; margin: 0 0 4px; }
+h1 .kind { font-size: 14px; font-weight: 500; color: var(--text-secondary); margin-left: 8px; }
+h2 { font-size: 17px; margin: 0 0 4px; }
+h3 { font-size: 15px; margin: 20px 0 6px; }
+.lede, .hint { color: var(--text-secondary); margin: 0 0 12px; }
+#banner {
+  background: var(--warn-bg); color: var(--warn-ink);
+  padding: 10px 14px; border-radius: 6px; font-weight: 600; margin: 8px 0 16px;
+}
+main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.controls { display: flex; gap: 8px; margin-bottom: 8px; }
+.controls button {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface-1); color: var(--text-primary);
+}
+.controls button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+#map { width: 100%; height: auto; display: block; }
+#map .region { stroke: var(--surface-1); stroke-width: 1; cursor: pointer; }
+#map .region:hover { stroke: var(--text-primary); stroke-width: 1.5; }
+#map .region.selected { stroke: var(--text-primary); stroke-width: 2.5; }
+#map .arc { fill: none; stroke: var(--arc); stroke-linecap: round; opacity: .75; pointer-events: none; }
+#map .arc-end { fill: var(--arc); stroke: var(--surface-1); stroke-width: 2; pointer-events: none; }
+#map .label { font-size: 11px; fill: var(--text-primary); paint-order: stroke; stroke: var(--surface-1); stroke-width: 3px; pointer-events: none; }
+#legend { font-size: 12px; color: var(--text-secondary); margin-top: 6px; }
+#legend .bar { height: 10px; border-radius: 2px; width: 240px; margin: 4px 0 2px; }
+#legend .ends { display: flex; justify-content: space-between; width: 240px; }
+#bars { width: 100%; display: block; }
+#bars text { font-size: 12px; fill: var(--text-primary); }
+#bars .val { fill: var(--text-secondary); }
+#bars .zero { stroke: var(--text-secondary); stroke-width: 1; }
+#bars .row { cursor: pointer; }
+#bars .row:hover .hit { fill: var(--surface-2); }
+#bars .row.selected .name { font-weight: 700; }
+#detail { margin-bottom: 12px; }
+#detail table { border-collapse: collapse; font-size: 13px; width: 100%; }
+#detail td { padding: 3px 0; border-bottom: 1px solid var(--line); }
+#detail td.n { text-align: right; font-variant-numeric: tabular-nums; }
+#detail button { font: inherit; font-size: 12px; margin-top: 6px; background: none; border: 0; color: var(--gain); cursor: pointer; padding: 0; }
+details { margin: 24px 0; }
+#table { border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+#table th, #table td { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+#table th:first-child, #table td:first-child { text-align: left; }
+#sources { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 16px; font-size: 13px; }
+#sources li { margin-bottom: 8px; }
+#sources .muted { color: var(--text-secondary); }
+#dataset-meta code { font-size: 12px; word-break: break-all; }
+#tooltip {
+  position: fixed; pointer-events: none; z-index: 10;
+  background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 12px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.12); font-variant-numeric: tabular-nums;
+}
+#tooltip b { display: block; font-size: 13px; margin-bottom: 2px; }
+#empty { padding: 32px; background: var(--surface-2); border-radius: 8px; }
