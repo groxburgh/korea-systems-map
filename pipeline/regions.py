@@ -26,8 +26,20 @@ REGIONS = {
     "jeju": ("제주특별자치도", "Jeju", ["제주", "제주도"]),
 }
 
+# Regions formed by merging others. Gwangju and South Jeolla became one unit,
+# 전남광주통합특별시, on 1 July 2026 (short name 광주특별시). KOSIS then reports the
+# merged unit and leaves the two old rows at zero. No official English name was
+# found, so the English label here is ours.
+# key: (Korean name, English label, other accepted names, parts, in force from)
+MERGED = {
+    "jeonnam_gwangju": ("전남광주통합특별시", "Jeonnam-Gwangju", ["광주특별시"], ["gwangju", "jeonnam"], "2026-07-01"),
+}
+
 _LOOKUP = {}
 for _key, (_ko, _en, _aliases) in REGIONS.items():
+    for _name in [_ko, _en, *_aliases]:
+        _LOOKUP[_name.strip()] = _key
+for _key, (_ko, _en, _aliases, _parts, _since) in MERGED.items():
     for _name in [_ko, _en, *_aliases]:
         _LOOKUP[_name.strip()] = _key
 
@@ -45,5 +57,7 @@ if __name__ == "__main__":
 
     out = Path(__file__).resolve().parent.parent / "data" / "geo" / "regions.json"
     table = {k: {"ko": ko, "en": en, "names": [ko, en, *al]} for k, (ko, en, al) in REGIONS.items()}
+    for k, (ko, en, al, parts, since) in MERGED.items():
+        table[k] = {"ko": ko, "en": en, "names": [ko, en, *al], "parts": parts, "since": since}
     out.write_text(json.dumps(table, ensure_ascii=False, indent=1) + "\n", "utf-8")
     print(f"wrote {out}")

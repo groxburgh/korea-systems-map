@@ -79,7 +79,8 @@ def to_rows(table):
         class_cols = [i for i in range(len(header)) if i < period_cols[0]]
         o, d = od_columns(header, class_cols)
         body, items = table[1:], {}
-        if all(not table[1][i] for i in class_cols if i < len(table[1])):
+        # KOSIS repeats the classification headers on the item row; some exports leave them blank.
+        if all(table[1][i] in ("", header[i]) for i in class_cols if i < len(table[1])):
             items, body = {i: table[1][i] for i in period_cols if i < len(table[1])}, table[2:]
         out, last = [], {}
         for r in body:
@@ -103,6 +104,27 @@ def to_rows(table):
         out.append({"C1_NM": r[o], "C2_NM": r[d], "DT": r[cols["value"]], "PRD_DE": r[cols["period"]],
                     "ITM_NM": name, "ITM_ID": name, "UNIT_NM": r[cols["unit"]] if cols["unit"] is not None else None})
     return out, "long"
+
+
+def check_totals(rows, data, source):
+    """If the file carries its own national rows (전국 as origin), the flows we
+    kept must add up to them for every destination. A mismatch stops the run."""
+    want = source.get("item")
+    stated = {}
+    for r in rows:
+        if r["C1_NM"] == "전국" and (want is None or r["ITM_ID"] == want):
+            k = fetch_kosis.region_key(r["C2_NM"])
+            if k:
+                stated[k] = float(str(r["DT"]).replace(",", ""))
+    if not stated:
+        return "No national rows in the file, so totals could not be cross-checked."
+    got = {}
+    for f in data["flows"]:
+        got[f["to"]] = got.get(f["to"], 0) + f["count"]
+    bad = {k: (got[k], stated[k]) for k in got if abs(got[k] - stated.get(k, float("nan"))) > 0.5 or k not in stated}
+    if bad:
+        sys.exit(f"Flows do not add up to the file's own national rows (ours, theirs): {bad}")
+    return f"Cross-check passed: arrivals for all {len(got)} regions equal the file's own national rows."
 
 
 def main():
@@ -129,6 +151,8 @@ def main():
         source["item"] = args.item
 
     data = fetch_kosis.normalise(rows, source)
+    data["meta"]["totals_check"] = check_totals(rows, data, source)
+    print(data["meta"]["totals_check"])
     data["meta"]["request"] = source.get("table_page", "")
     data["meta"]["how"] = f"Downloaded by hand from the KOSIS website as CSV ({args.csv_file.name}), not through the API."
     data["meta"]["status"] = "from a manual download"

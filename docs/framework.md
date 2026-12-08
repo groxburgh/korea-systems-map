@@ -34,7 +34,7 @@ grouping is ours, not Kaufman's.
 
 | Layer | Kind | First dataset | State |
 |---|---|---|---|
-| 1 | People | Internal migration between provinces (KOSIS) | Built, waiting for real data |
+| 1 | People | Internal migration between provinces (KOSIS) | One month of real data (2026.10) |
 | 2 | People | Births and deaths by province, to make population a stock | Not started |
 | 3 | Money | To be chosen from the Bank of Korea's ECOS | Not started |
 | 4 | Work | To be chosen | Not started |

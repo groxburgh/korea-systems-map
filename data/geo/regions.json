@@ -154,5 +154,19 @@
    "제주",
    "제주도"
   ]
+ },
+ "jeonnam_gwangju": {
+  "ko": "전남광주통합특별시",
+  "en": "Jeonnam-Gwangju",
+  "names": [
+   "전남광주통합특별시",
+   "Jeonnam-Gwangju",
+   "광주특별시"
+  ],
+  "parts": [
+   "gwangju",
+   "jeonnam"
+  ],
+  "since": "2026-07-01"
  }
 }

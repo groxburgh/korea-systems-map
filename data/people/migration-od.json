@@ -1,0 +1,1340 @@
+{
+ "meta": {
+  "title": "Internal migration: movers by province of origin and province of destination (국내인구이동통계, 전출지/전입지(시도)별 이동자수)",
+  "publisher": "Statistics Korea (KOSIS, kosis.kr)",
+  "request": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01",
+  "table": null,
+  "item": "이동자수",
+  "period": "2026.10",
+  "unit": "명",
+  "retrieved_at": "2026-12-08T07:08:18+00:00",
+  "rows_read": 361,
+  "rows_skipped": {
+   "전국 -> 전국": 1,
+   "전국 -> 서울특별시": 1,
+   "전국 -> 전남광주통합특별시": 1,
+   "전국 -> 부산광역시": 1,
+   "전국 -> 대구광역시": 1,
+   "전국 -> 인천광역시": 1,
+   "전국 -> 광주광역시": 1,
+   "전국 -> 대전광역시": 1,
+   "전국 -> 울산광역시": 1,
+   "전국 -> 세종특별자치시": 1,
+   "전국 -> 경기도": 1,
+   "전국 -> 강원특별자치도": 1,
+   "전국 -> 충청북도": 1,
+   "전국 -> 충청남도": 1,
+   "전국 -> 전북특별자치도": 1,
+   "전국 -> 전라남도": 1,
+   "전국 -> 경상북도": 1,
+   "전국 -> 경상남도": 1,
+   "전국 -> 제주특별자치도": 1,
+   "서울특별시 -> 전국": 1,
+   "전남광주통합특별시 -> 전국": 1,
+   "부산광역시 -> 전국": 1,
+   "대구광역시 -> 전국": 1,
+   "인천광역시 -> 전국": 1,
+   "광주광역시 -> 전국": 1,
+   "대전광역시 -> 전국": 1,
+   "울산광역시 -> 전국": 1,
+   "세종특별자치시 -> 전국": 1,
+   "경기도 -> 전국": 1,
+   "강원특별자치도 -> 전국": 1,
+   "충청북도 -> 전국": 1,
+   "충청남도 -> 전국": 1,
+   "전북특별자치도 -> 전국": 1,
+   "전라남도 -> 전국": 1,
+   "경상북도 -> 전국": 1,
+   "경상남도 -> 전국": 1,
+   "제주특별자치도 -> 전국": 1
+  },
+  "regions_merged": {
+   "jeonnam_gwangju": "reported as one region (merged 2026-07-01); empty rows for gwangju, jeonnam dropped"
+  },
+  "status": "from a manual download",
+  "totals_check": "Cross-check passed: arrivals for all 16 regions equal the file's own national rows.",
+  "how": "Downloaded by hand from the KOSIS website as CSV (kosis_DT_1B26003_A01_2026-08_to_2026-10.csv), not through the API."
+ },
+ "flows": [
+  {
+   "from": "busan",
+   "to": "busan",
+   "count": 17988.0
+  },
+  {
+   "from": "busan",
+   "to": "chungbuk",
+   "count": 134.0
+  },
+  {
+   "from": "busan",
+   "to": "chungnam",
+   "count": 158.0
+  },
+  {
+   "from": "busan",
+   "to": "daegu",
+   "count": 309.0
+  },
+  {
+   "from": "busan",
+   "to": "daejeon",
+   "count": 118.0
+  },
+  {
+   "from": "busan",
+   "to": "gangwon",
+   "count": 121.0
+  },
+  {
+   "from": "busan",
+   "to": "gyeongbuk",
+   "count": 499.0
+  },
+  {
+   "from": "busan",
+   "to": "gyeonggi",
+   "count": 930.0
+  },
+  {
+   "from": "busan",
+   "to": "gyeongnam",
+   "count": 2768.0
+  },
+  {
+   "from": "busan",
+   "to": "incheon",
+   "count": 202.0
+  },
+  {
+   "from": "busan",
+   "to": "jeju",
+   "count": 132.0
+  },
+  {
+   "from": "busan",
+   "to": "jeonbuk",
+   "count": 64.0
+  },
+  {
+   "from": "busan",
+   "to": "jeonnam_gwangju",
+   "count": 262.0
+  },
+  {
+   "from": "busan",
+   "to": "sejong",
+   "count": 39.0
+  },
+  {
+   "from": "busan",
+   "to": "seoul",
+   "count": 966.0
+  },
+  {
+   "from": "busan",
+   "to": "ulsan",
+   "count": 630.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "busan",
+   "count": 90.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "chungbuk",
+   "count": 8117.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "chungnam",
+   "count": 471.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "daegu",
+   "count": 101.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "daejeon",
+   "count": 443.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "gangwon",
+   "count": 251.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "gyeongbuk",
+   "count": 196.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "gyeonggi",
+   "count": 1434.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "gyeongnam",
+   "count": 106.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "incheon",
+   "count": 222.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "jeju",
+   "count": 47.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "jeonbuk",
+   "count": 111.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "jeonnam_gwangju",
+   "count": 142.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "sejong",
+   "count": 176.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "seoul",
+   "count": 759.0
+  },
+  {
+   "from": "chungbuk",
+   "to": "ulsan",
+   "count": 49.0
+  },
+  {
+   "from": "chungnam",
+   "to": "busan",
+   "count": 130.0
+  },
+  {
+   "from": "chungnam",
+   "to": "chungbuk",
+   "count": 464.0
+  },
+  {
+   "from": "chungnam",
+   "to": "chungnam",
+   "count": 9551.0
+  },
+  {
+   "from": "chungnam",
+   "to": "daegu",
+   "count": 130.0
+  },
+  {
+   "from": "chungnam",
+   "to": "daejeon",
+   "count": 771.0
+  },
+  {
+   "from": "chungnam",
+   "to": "gangwon",
+   "count": 167.0
+  },
+  {
+   "from": "chungnam",
+   "to": "gyeongbuk",
+   "count": 225.0
+  },
+  {
+   "from": "chungnam",
+   "to": "gyeonggi",
+   "count": 2247.0
+  },
+  {
+   "from": "chungnam",
+   "to": "gyeongnam",
+   "count": 156.0
+  },
+  {
+   "from": "chungnam",
+   "to": "incheon",
+   "count": 425.0
+  },
+  {
+   "from": "chungnam",
+   "to": "jeju",
+   "count": 49.0
+  },
+  {
+   "from": "chungnam",
+   "to": "jeonbuk",
+   "count": 328.0
+  },
+  {
+   "from": "chungnam",
+   "to": "jeonnam_gwangju",
+   "count": 225.0
+  },
+  {
+   "from": "chungnam",
+   "to": "sejong",
+   "count": 326.0
+  },
+  {
+   "from": "chungnam",
+   "to": "seoul",
+   "count": 1005.0
+  },
+  {
+   "from": "chungnam",
+   "to": "ulsan",
+   "count": 78.0
+  },
+  {
+   "from": "daegu",
+   "to": "busan",
+   "count": 347.0
+  },
+  {
+   "from": "daegu",
+   "to": "chungbuk",
+   "count": 152.0
+  },
+  {
+   "from": "daegu",
+   "to": "chungnam",
+   "count": 161.0
+  },
+  {
+   "from": "daegu",
+   "to": "daegu",
+   "count": 13189.0
+  },
+  {
+   "from": "daegu",
+   "to": "daejeon",
+   "count": 146.0
+  },
+  {
+   "from": "daegu",
+   "to": "gangwon",
+   "count": 114.0
+  },
+  {
+   "from": "daegu",
+   "to": "gyeongbuk",
+   "count": 2199.0
+  },
+  {
+   "from": "daegu",
+   "to": "gyeonggi",
+   "count": 771.0
+  },
+  {
+   "from": "daegu",
+   "to": "gyeongnam",
+   "count": 439.0
+  },
+  {
+   "from": "daegu",
+   "to": "incheon",
+   "count": 147.0
+  },
+  {
+   "from": "daegu",
+   "to": "jeju",
+   "count": 67.0
+  },
+  {
+   "from": "daegu",
+   "to": "jeonbuk",
+   "count": 66.0
+  },
+  {
+   "from": "daegu",
+   "to": "jeonnam_gwangju",
+   "count": 102.0
+  },
+  {
+   "from": "daegu",
+   "to": "sejong",
+   "count": 47.0
+  },
+  {
+   "from": "daegu",
+   "to": "seoul",
+   "count": 724.0
+  },
+  {
+   "from": "daegu",
+   "to": "ulsan",
+   "count": 175.0
+  },
+  {
+   "from": "daejeon",
+   "to": "busan",
+   "count": 107.0
+  },
+  {
+   "from": "daejeon",
+   "to": "chungbuk",
+   "count": 541.0
+  },
+  {
+   "from": "daejeon",
+   "to": "chungnam",
+   "count": 814.0
+  },
+  {
+   "from": "daejeon",
+   "to": "daegu",
+   "count": 99.0
+  },
+  {
+   "from": "daejeon",
+   "to": "daejeon",
+   "count": 8108.0
+  },
+  {
+   "from": "daejeon",
+   "to": "gangwon",
+   "count": 160.0
+  },
+  {
+   "from": "daejeon",
+   "to": "gyeongbuk",
+   "count": 144.0
+  },
+  {
+   "from": "daejeon",
+   "to": "gyeonggi",
+   "count": 929.0
+  },
+  {
+   "from": "daejeon",
+   "to": "gyeongnam",
+   "count": 131.0
+  },
+  {
+   "from": "daejeon",
+   "to": "incheon",
+   "count": 136.0
+  },
+  {
+   "from": "daejeon",
+   "to": "jeju",
+   "count": 57.0
+  },
+  {
+   "from": "daejeon",
+   "to": "jeonbuk",
+   "count": 201.0
+  },
+  {
+   "from": "daejeon",
+   "to": "jeonnam_gwangju",
+   "count": 176.0
+  },
+  {
+   "from": "daejeon",
+   "to": "sejong",
+   "count": 410.0
+  },
+  {
+   "from": "daejeon",
+   "to": "seoul",
+   "count": 722.0
+  },
+  {
+   "from": "daejeon",
+   "to": "ulsan",
+   "count": 43.0
+  },
+  {
+   "from": "gangwon",
+   "to": "busan",
+   "count": 96.0
+  },
+  {
+   "from": "gangwon",
+   "to": "chungbuk",
+   "count": 246.0
+  },
+  {
+   "from": "gangwon",
+   "to": "chungnam",
+   "count": 213.0
+  },
+  {
+   "from": "gangwon",
+   "to": "daegu",
+   "count": 74.0
+  },
+  {
+   "from": "gangwon",
+   "to": "daejeon",
+   "count": 126.0
+  },
+  {
+   "from": "gangwon",
+   "to": "gangwon",
+   "count": 8364.0
+  },
+  {
+   "from": "gangwon",
+   "to": "gyeongbuk",
+   "count": 207.0
+  },
+  {
+   "from": "gangwon",
+   "to": "gyeonggi",
+   "count": 1616.0
+  },
+  {
+   "from": "gangwon",
+   "to": "gyeongnam",
+   "count": 129.0
+  },
+  {
+   "from": "gangwon",
+   "to": "incheon",
+   "count": 281.0
+  },
+  {
+   "from": "gangwon",
+   "to": "jeju",
+   "count": 42.0
+  },
+  {
+   "from": "gangwon",
+   "to": "jeonbuk",
+   "count": 59.0
+  },
+  {
+   "from": "gangwon",
+   "to": "jeonnam_gwangju",
+   "count": 108.0
+  },
+  {
+   "from": "gangwon",
+   "to": "sejong",
+   "count": 34.0
+  },
+  {
+   "from": "gangwon",
+   "to": "seoul",
+   "count": 999.0
+  },
+  {
+   "from": "gangwon",
+   "to": "ulsan",
+   "count": 47.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "busan",
+   "count": 464.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "chungbuk",
+   "count": 286.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "chungnam",
+   "count": 259.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "daegu",
+   "count": 2538.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "daejeon",
+   "count": 211.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "gangwon",
+   "count": 186.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "gyeongbuk",
+   "count": 9524.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "gyeonggi",
+   "count": 1115.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "gyeongnam",
+   "count": 443.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "incheon",
+   "count": 197.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "jeju",
+   "count": 59.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "jeonbuk",
+   "count": 71.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "jeonnam_gwangju",
+   "count": 141.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "sejong",
+   "count": 59.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "seoul",
+   "count": 695.0
+  },
+  {
+   "from": "gyeongbuk",
+   "to": "ulsan",
+   "count": 360.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "busan",
+   "count": 840.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "chungbuk",
+   "count": 1623.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "chungnam",
+   "count": 2776.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "daegu",
+   "count": 648.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "daejeon",
+   "count": 902.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "gangwon",
+   "count": 1862.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "gyeongbuk",
+   "count": 1065.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "gyeonggi",
+   "count": 92999.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "gyeongnam",
+   "count": 846.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "incheon",
+   "count": 5406.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "jeju",
+   "count": 485.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "jeonbuk",
+   "count": 921.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "jeonnam_gwangju",
+   "count": 1302.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "sejong",
+   "count": 327.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "seoul",
+   "count": 17321.0
+  },
+  {
+   "from": "gyeonggi",
+   "to": "ulsan",
+   "count": 334.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "busan",
+   "count": 2470.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "chungbuk",
+   "count": 166.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "chungnam",
+   "count": 209.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "daegu",
+   "count": 482.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "daejeon",
+   "count": 156.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "gangwon",
+   "count": 147.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "gyeongbuk",
+   "count": 543.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "gyeonggi",
+   "count": 1048.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "gyeongnam",
+   "count": 14695.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "incheon",
+   "count": 213.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "jeju",
+   "count": 109.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "jeonbuk",
+   "count": 101.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "jeonnam_gwangju",
+   "count": 290.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "sejong",
+   "count": 53.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "seoul",
+   "count": 831.0
+  },
+  {
+   "from": "gyeongnam",
+   "to": "ulsan",
+   "count": 413.0
+  },
+  {
+   "from": "incheon",
+   "to": "busan",
+   "count": 169.0
+  },
+  {
+   "from": "incheon",
+   "to": "chungbuk",
+   "count": 232.0
+  },
+  {
+   "from": "incheon",
+   "to": "chungnam",
+   "count": 549.0
+  },
+  {
+   "from": "incheon",
+   "to": "daegu",
+   "count": 109.0
+  },
+  {
+   "from": "incheon",
+   "to": "daejeon",
+   "count": 137.0
+  },
+  {
+   "from": "incheon",
+   "to": "gangwon",
+   "count": 305.0
+  },
+  {
+   "from": "incheon",
+   "to": "gyeongbuk",
+   "count": 191.0
+  },
+  {
+   "from": "incheon",
+   "to": "gyeonggi",
+   "count": 4495.0
+  },
+  {
+   "from": "incheon",
+   "to": "gyeongnam",
+   "count": 186.0
+  },
+  {
+   "from": "incheon",
+   "to": "incheon",
+   "count": 17596.0
+  },
+  {
+   "from": "incheon",
+   "to": "jeju",
+   "count": 118.0
+  },
+  {
+   "from": "incheon",
+   "to": "jeonbuk",
+   "count": 185.0
+  },
+  {
+   "from": "incheon",
+   "to": "jeonnam_gwangju",
+   "count": 257.0
+  },
+  {
+   "from": "incheon",
+   "to": "sejong",
+   "count": 47.0
+  },
+  {
+   "from": "incheon",
+   "to": "seoul",
+   "count": 2445.0
+  },
+  {
+   "from": "incheon",
+   "to": "ulsan",
+   "count": 57.0
+  },
+  {
+   "from": "jeju",
+   "to": "busan",
+   "count": 119.0
+  },
+  {
+   "from": "jeju",
+   "to": "chungbuk",
+   "count": 71.0
+  },
+  {
+   "from": "jeju",
+   "to": "chungnam",
+   "count": 89.0
+  },
+  {
+   "from": "jeju",
+   "to": "daegu",
+   "count": 40.0
+  },
+  {
+   "from": "jeju",
+   "to": "daejeon",
+   "count": 49.0
+  },
+  {
+   "from": "jeju",
+   "to": "gangwon",
+   "count": 53.0
+  },
+  {
+   "from": "jeju",
+   "to": "gyeongbuk",
+   "count": 71.0
+  },
+  {
+   "from": "jeju",
+   "to": "gyeonggi",
+   "count": 454.0
+  },
+  {
+   "from": "jeju",
+   "to": "gyeongnam",
+   "count": 109.0
+  },
+  {
+   "from": "jeju",
+   "to": "incheon",
+   "count": 143.0
+  },
+  {
+   "from": "jeju",
+   "to": "jeju",
+   "count": 3313.0
+  },
+  {
+   "from": "jeju",
+   "to": "jeonbuk",
+   "count": 53.0
+  },
+  {
+   "from": "jeju",
+   "to": "jeonnam_gwangju",
+   "count": 111.0
+  },
+  {
+   "from": "jeju",
+   "to": "sejong",
+   "count": 30.0
+  },
+  {
+   "from": "jeju",
+   "to": "seoul",
+   "count": 441.0
+  },
+  {
+   "from": "jeju",
+   "to": "ulsan",
+   "count": 20.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "busan",
+   "count": 74.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "chungbuk",
+   "count": 176.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "chungnam",
+   "count": 385.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "daegu",
+   "count": 49.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "daejeon",
+   "count": 278.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "gangwon",
+   "count": 83.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "gyeongbuk",
+   "count": 66.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "gyeonggi",
+   "count": 900.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "gyeongnam",
+   "count": 111.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "incheon",
+   "count": 177.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "jeju",
+   "count": 38.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "jeonbuk",
+   "count": 9639.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "jeonnam_gwangju",
+   "count": 607.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "sejong",
+   "count": 76.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "seoul",
+   "count": 644.0
+  },
+  {
+   "from": "jeonbuk",
+   "to": "ulsan",
+   "count": 49.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "busan",
+   "count": 215.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "chungbuk",
+   "count": 202.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "chungnam",
+   "count": 316.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "daegu",
+   "count": 90.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "daejeon",
+   "count": 185.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "gangwon",
+   "count": 117.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "gyeongbuk",
+   "count": 125.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "gyeonggi",
+   "count": 1329.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "gyeongnam",
+   "count": 300.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "incheon",
+   "count": 302.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "jeju",
+   "count": 116.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "jeonbuk",
+   "count": 569.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "jeonnam_gwangju",
+   "count": 19418.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "sejong",
+   "count": 60.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "seoul",
+   "count": 1055.0
+  },
+  {
+   "from": "jeonnam_gwangju",
+   "to": "ulsan",
+   "count": 101.0
+  },
+  {
+   "from": "sejong",
+   "to": "busan",
+   "count": 35.0
+  },
+  {
+   "from": "sejong",
+   "to": "chungbuk",
+   "count": 278.0
+  },
+  {
+   "from": "sejong",
+   "to": "chungnam",
+   "count": 337.0
+  },
+  {
+   "from": "sejong",
+   "to": "daegu",
+   "count": 35.0
+  },
+  {
+   "from": "sejong",
+   "to": "daejeon",
+   "count": 489.0
+  },
+  {
+   "from": "sejong",
+   "to": "gangwon",
+   "count": 40.0
+  },
+  {
+   "from": "sejong",
+   "to": "gyeongbuk",
+   "count": 45.0
+  },
+  {
+   "from": "sejong",
+   "to": "gyeonggi",
+   "count": 319.0
+  },
+  {
+   "from": "sejong",
+   "to": "gyeongnam",
+   "count": 33.0
+  },
+  {
+   "from": "sejong",
+   "to": "incheon",
+   "count": 67.0
+  },
+  {
+   "from": "sejong",
+   "to": "jeju",
+   "count": 15.0
+  },
+  {
+   "from": "sejong",
+   "to": "jeonbuk",
+   "count": 51.0
+  },
+  {
+   "from": "sejong",
+   "to": "jeonnam_gwangju",
+   "count": 40.0
+  },
+  {
+   "from": "sejong",
+   "to": "sejong",
+   "count": 1431.0
+  },
+  {
+   "from": "sejong",
+   "to": "seoul",
+   "count": 300.0
+  },
+  {
+   "from": "sejong",
+   "to": "ulsan",
+   "count": 10.0
+  },
+  {
+   "from": "seoul",
+   "to": "busan",
+   "count": 851.0
+  },
+  {
+   "from": "seoul",
+   "to": "chungbuk",
+   "count": 823.0
+  },
+  {
+   "from": "seoul",
+   "to": "chungnam",
+   "count": 1305.0
+  },
+  {
+   "from": "seoul",
+   "to": "daegu",
+   "count": 575.0
+  },
+  {
+   "from": "seoul",
+   "to": "daejeon",
+   "count": 665.0
+  },
+  {
+   "from": "seoul",
+   "to": "gangwon",
+   "count": 1169.0
+  },
+  {
+   "from": "seoul",
+   "to": "gyeongbuk",
+   "count": 623.0
+  },
+  {
+   "from": "seoul",
+   "to": "gyeonggi",
+   "count": 22262.0
+  },
+  {
+   "from": "seoul",
+   "to": "gyeongnam",
+   "count": 664.0
+  },
+  {
+   "from": "seoul",
+   "to": "incheon",
+   "count": 3320.0
+  },
+  {
+   "from": "seoul",
+   "to": "jeju",
+   "count": 428.0
+  },
+  {
+   "from": "seoul",
+   "to": "jeonbuk",
+   "count": 644.0
+  },
+  {
+   "from": "seoul",
+   "to": "jeonnam_gwangju",
+   "count": 900.0
+  },
+  {
+   "from": "seoul",
+   "to": "sejong",
+   "count": 299.0
+  },
+  {
+   "from": "seoul",
+   "to": "seoul",
+   "count": 70047.0
+  },
+  {
+   "from": "seoul",
+   "to": "ulsan",
+   "count": 246.0
+  },
+  {
+   "from": "ulsan",
+   "to": "busan",
+   "count": 557.0
+  },
+  {
+   "from": "ulsan",
+   "to": "chungbuk",
+   "count": 66.0
+  },
+  {
+   "from": "ulsan",
+   "to": "chungnam",
+   "count": 98.0
+  },
+  {
+   "from": "ulsan",
+   "to": "daegu",
+   "count": 159.0
+  },
+  {
+   "from": "ulsan",
+   "to": "daejeon",
+   "count": 55.0
+  },
+  {
+   "from": "ulsan",
+   "to": "gangwon",
+   "count": 38.0
+  },
+  {
+   "from": "ulsan",
+   "to": "gyeongbuk",
+   "count": 449.0
+  },
+  {
+   "from": "ulsan",
+   "to": "gyeonggi",
+   "count": 369.0
+  },
+  {
+   "from": "ulsan",
+   "to": "gyeongnam",
+   "count": 465.0
+  },
+  {
+   "from": "ulsan",
+   "to": "incheon",
+   "count": 79.0
+  },
+  {
+   "from": "ulsan",
+   "to": "jeju",
+   "count": 29.0
+  },
+  {
+   "from": "ulsan",
+   "to": "jeonbuk",
+   "count": 33.0
+  },
+  {
+   "from": "ulsan",
+   "to": "jeonnam_gwangju",
+   "count": 85.0
+  },
+  {
+   "from": "ulsan",
+   "to": "sejong",
+   "count": 12.0
+  },
+  {
+   "from": "ulsan",
+   "to": "seoul",
+   "count": 307.0
+  },
+  {
+   "from": "ulsan",
+   "to": "ulsan",
+   "count": 5470.0
+  }
+ ]
+}
