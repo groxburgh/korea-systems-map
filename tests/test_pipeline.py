@@ -52,6 +52,17 @@ class Normalise(unittest.TestCase):
         with self.assertRaises(SystemExit):
             fetch_kosis.normalise({"err": "20", "errMsg": "bad key"}, SOURCE)
 
+    def test_two_items_stop_unless_one_is_chosen(self):
+        rows = RAW + [dict(RAW[0], ITM_ID="T1", ITM_NM="other measure")]
+        with self.assertRaises(SystemExit):
+            fetch_kosis.normalise(rows, SOURCE)
+        picked = fetch_kosis.normalise(rows, dict(SOURCE, item="T0"))
+        self.assertEqual(len(picked["flows"]), 17 * 17)
+        self.assertEqual(picked["meta"]["item"], "synthetic movers")
+
+    def test_describe_names_non_provinces(self):
+        self.assertIn("not provinces: 전국", fetch_kosis.describe(RAW, SOURCE))
+
     def test_two_periods_stop(self):
         rows = RAW[:2] + [dict(RAW[2], PRD_DE="2098")]
         with self.assertRaises(SystemExit):

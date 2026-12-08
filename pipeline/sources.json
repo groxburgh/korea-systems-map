@@ -1,19 +1,18 @@
 {
   "kosis_migration_od": {
-    "status": "NOT YET VERIFIED. tblId, itmId and the objL codes below are placeholders. Replace them with the values from the OpenAPI URL that KOSIS generates on the table's own page, then set status to 'verified on <date>'.",
+    "status": "Table ID from the KOSIS page address Greg supplied on 2026-12-08 (orgId 101, tblId DT_1B26003_A01). Not yet fetched: the table's title, dimensions, items and response fields are confirmed by the first real run, which prints them.",
     "publisher": "Statistics Korea (KOSIS, kosis.kr)",
     "title": "Internal migration: movers by province of origin and province of destination (국내인구이동통계, 전출지/전입지(시도)별 이동자수)",
     "endpoint": "https://kosis.kr/openapi/Param/statisticsParameterData.do",
     "params": {
       "method": "getList",
       "orgId": "101",
-      "tblId": "REPLACE_ME",
-      "itmId": "REPLACE_ME",
+      "tblId": "DT_1B26003_A01",
+      "itmId": "ALL",
       "objL1": "ALL",
       "objL2": "ALL",
       "prdSe": "Y",
-      "startPrdDe": "2025",
-      "endPrdDe": "2025",
+      "newEstPrdCnt": "1",
       "format": "json",
       "jsonVD": "Y"
     },
@@ -22,9 +21,15 @@
       "destination": "C2_NM",
       "value": "DT",
       "period": "PRD_DE",
-      "unit": "UNIT_NM"
+      "unit": "UNIT_NM",
+      "item": "ITM_NM",
+      "item_id": "ITM_ID"
     },
     "fields_note": "Field names are my assumption about KOSIS's JSON response and must be checked against a real response.",
-    "output": "data/people/migration-od.json"
+    "output": "data/people/migration-od.json",
+    "table_page": "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01",
+    "item": null,
+    "item_note": "If the table holds more than one item (for example totals and by sex), set 'item' to the ITM_ID of the one to map. The run stops and lists them rather than adding different measures together.",
+    "raw_output": "data/raw/kosis_migration_od.json"
   }
 }

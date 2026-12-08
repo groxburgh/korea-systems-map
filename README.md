@@ -25,16 +25,18 @@ demo mode is made up and the page says so.
 
 ### What is left before real data appears
 
-1. **A KOSIS API key.** KOSIS (Statistics Korea) gives keys to individual members,
-   and sign-up needs Korean mobile phone verification.
-2. **The exact table.** Open the KOSIS table for internal migration by province of
-   origin and destination (국내인구이동통계, 전출지/전입지(시도)별 이동자수), use its
-   OpenAPI "URL 생성" option, and copy `tblId`, `itmId` and the `objL` codes into
-   [`pipeline/sources.json`](pipeline/sources.json). Do not commit the key.
-3. **Run the fetch,** either locally or with the manual GitHub Action
-   (`Fetch people data (KOSIS)`, which needs a `KOSIS_API_KEY` repository secret).
-   Whether KOSIS answers requests from GitHub's servers abroad is not yet known; if
-   it does not, run it locally.
+The table is set in [`pipeline/sources.json`](pipeline/sources.json): KOSIS
+`orgId=101`, `tblId=DT_1B26003_A01`. It has not been fetched yet.
+
+1. Add the KOSIS API key as a repository secret named `KOSIS_API_KEY`
+   (Settings, Secrets and variables, Actions). Never commit it or paste it anywhere.
+2. Run the `Fetch people data (KOSIS)` workflow from the Actions tab.
+
+The run prints what the table really holds (title, items, periods, region names),
+saves KOSIS's answer unchanged in `data/raw/`, and writes the map's file to
+`data/people/`. If the table holds several measures it stops and lists them, and
+one is then chosen in `sources.json`. Whether KOSIS answers requests from GitHub's
+servers abroad is not yet known; if it does not, run the fetch locally.
 
 ## Run it
 
@@ -58,6 +60,7 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
 | `data/catalog/publishers.json` | The publishers mapped so far: the "who publishes" half of the map |
 | `data/geo/` | Province outlines (KOSTAT 2018, via southkorea/southkorea-maps) |
 | `data/people/` | Fetched data (empty until the first real fetch) |
+| `data/raw/` | Each publisher's answer as received |
 | `tests/` | Tests and the synthetic fixture |
 
 ## Honesty rules for this repository
@@ -71,8 +74,8 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
     to Daegu in July 2023, so recent data will not match the 2018 outlines exactly
     there. I believe this is the only province-level boundary change since 2018, but
     have not confirmed it.
-  - The KOSIS response field names (`C1_NM`, `C2_NM`, `DT`, `PRD_DE`) are my assumption
-    and must be checked against a real response.
+  - The KOSIS response field names (`C1_NM`, `C2_NM`, `DT`, `PRD_DE`, `ITM_ID`) are an
+    assumption until the first real run, which prints the fields it received.
 
 ## Next steps (only once step 1 works on real data)
 

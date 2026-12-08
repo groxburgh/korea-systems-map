@@ -40,8 +40,6 @@ def fetch(source):
     key = os.environ.get("KOSIS_API_KEY")
     if not key:
         sys.exit("KOSIS_API_KEY is not set.")
-    if "REPLACE_ME" in source["params"].values():
-        sys.exit("sources.json still has REPLACE_ME placeholders. Verify the table first.")
     params = dict(source["params"], apiKey=key)
     url = source["endpoint"] + "?" + urllib.parse.urlencode(params)
     try:
@@ -52,13 +50,49 @@ def fetch(source):
     return json.loads(body)
 
 
-def normalise(raw, source):
-    """Turn KOSIS rows into {meta, flows}. Rows that are not region to region
-    (national totals, unknown names) are counted and reported, not guessed at."""
+def check_rows(raw):
     if isinstance(raw, dict):
         # KOSIS reports errors as an object, e.g. {"err": "...", "errMsg": "..."}
         sys.exit(f"KOSIS returned an error object: {json.dumps(raw, ensure_ascii=False)[:300]}")
+    if not raw:
+        sys.exit("KOSIS returned no rows.")
+
+
+def describe(raw, source):
+    """Say what the response actually holds, so the config is checked against
+    the publisher's own answer and not against anyone's memory."""
+    check_rows(raw)
     f = source["fields"]
+    lines = [f"Rows: {len(raw)}", f"Fields in a row: {', '.join(sorted(raw[0]))}"]
+    for k in ("TBL_NM", "C1_OBJ_NM", "C2_OBJ_NM", "C3_OBJ_NM"):
+        vals = sorted({str(r[k]) for r in raw if r.get(k)})
+        if vals:
+            lines.append(f"{k}: {', '.join(vals)}")
+    items = sorted({(str(r.get(f['item_id'])), str(r.get(f['item'])), str(r.get(f['unit']))) for r in raw})
+    lines.append("Items (id, name, unit): " + "; ".join(" / ".join(i) for i in items))
+    lines.append("Periods: " + ", ".join(sorted({str(r.get(f['period'])) for r in raw})))
+    for role in ("origin", "destination"):
+        names = sorted({str(r.get(f[role])) for r in raw})
+        unknown = [n for n in names if region_key(n) is None]
+        lines.append(f"{role} ({f[role]}): {len(names)} names, not provinces: {', '.join(unknown) or 'none'}")
+    return "\n".join(lines)
+
+
+def normalise(raw, source):
+    """Turn KOSIS rows into {meta, flows}. Rows that are not region to region
+    (national totals, unknown names) are counted and reported, not guessed at."""
+    check_rows(raw)
+    f = source["fields"]
+    items = {str(r.get(f["item_id"])): str(r.get(f["item"])) for r in raw}
+    want = source.get("item")
+    if want is not None:
+        if str(want) not in items:
+            sys.exit(f"Configured item {want!r} is not in the response. Items: {items}")
+        raw = [r for r in raw if str(r.get(f["item_id"])) == str(want)]
+    elif len(items) > 1:
+        sys.exit(f"The table holds {len(items)} items: {json.dumps(items, ensure_ascii=False)}. "
+                 "Set 'item' in sources.json to the one to map.")
+    item_name = items[str(want)] if want is not None else next(iter(items.values()))
     flows, skipped, periods, units = {}, {}, set(), set()
     for row in raw:
         o, d = region_key(row.get(f["origin"])), region_key(row.get(f["destination"]))
@@ -82,6 +116,8 @@ def normalise(raw, source):
             "title": source["title"],
             "publisher": source["publisher"],
             "request": public_url(source),
+            "table": next((r.get("TBL_NM") for r in raw if r.get("TBL_NM")), None),
+            "item": item_name,
             "period": next(iter(periods), None),
             "unit": next(iter(units), None),
             "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -98,9 +134,21 @@ def main():
     ap.add_argument("source")
     ap.add_argument("--from-file", type=Path)
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--describe-only", action="store_true", help="print what the response holds and stop")
     args = ap.parse_args()
     source = load_source(args.source)
-    raw = json.loads(args.from_file.read_text("utf-8")) if args.from_file else fetch(source)
+    if args.from_file:
+        raw = json.loads(args.from_file.read_text("utf-8"))
+    else:
+        raw = fetch(source)
+        # Keep the publisher's answer as received. It holds no key.
+        raw_out = ROOT / source["raw_output"]
+        raw_out.parent.mkdir(parents=True, exist_ok=True)
+        raw_out.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", "utf-8")
+        print(f"Saved raw response to {raw_out}")
+    print(describe(raw, source))
+    if args.describe_only:
+        return
     data = normalise(raw, source)
     out = args.out or ROOT / source["output"]
     out.parent.mkdir(parents=True, exist_ok=True)

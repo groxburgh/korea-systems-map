@@ -2,16 +2,22 @@
   {
     "name": "Statistics Korea, Korean Statistical Information Service (KOSIS)",
     "url": "https://kosis.kr",
-    "flows": ["people", "money", "work"],
+    "flows": [
+      "people",
+      "money",
+      "work"
+    ],
     "access": "OpenAPI (JSON, XML, SDMX). Needs an individual account with Korean mobile phone verification, then an API key.",
     "terms": "Its English Q&A says individual members may use the data commercially under KOSIS's terms of use. Full terms not yet read.",
-    "used_here": "Internal migration by province of origin and destination (table ID not yet verified).",
+    "used_here": "Internal migration by province of origin and destination, table DT_1B26003_A01 (not yet fetched, so not yet confirmed).",
     "checked": "2026-12-08, from kosis.kr pages via web search; not yet called with a key."
   },
   {
     "name": "Ministry of the Interior and Safety, via the Public Data Portal (data.go.kr)",
     "url": "https://www.data.go.kr/data/15108093/openapi.do",
-    "flows": ["people"],
+    "flows": [
+      "people"
+    ],
     "access": "OpenAPI 'Regional population movement status' (지역별 인구이동 현황), from resident registration. Needs a data.go.kr service key. Monthly from 2022-10, three months per request.",
     "terms": "Listed as '이용허락범위 제한 없음' (no restriction on scope of use).",
     "used_here": "Not yet. A candidate cross-check for KOSIS.",
@@ -29,7 +35,9 @@
   {
     "name": "Bank of Korea, Economic Statistics System (ECOS)",
     "url": "https://ecos.bok.or.kr",
-    "flows": ["money"],
+    "flows": [
+      "money"
+    ],
     "access": "Believed to offer an OpenAPI with a key. Not checked yet.",
     "terms": "Not checked yet.",
     "used_here": "Not yet. Planned for the money layer.",
