@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea as a system: people</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="viz-root">
+  <header>
+    <h1>Korea as a system <span class="kind">Flow 1 of 4: people</span></h1>
+    <p class="lede">Where people move between South Korea's 17 provinces in one year.
+      Click a province to see its largest flows.</p>
+    <div id="banner" hidden></div>
+  </header>
+
+  <div id="empty" hidden>
+    <h2>No real data yet</h2>
+    <p>The pipeline has not fetched the KOSIS migration table yet. See the README for the one step that is left.</p>
+    <p><a href="?demo=1">Show the layout with synthetic test data</a> (made-up numbers, for checking the page only).</p>
+  </div>
+
+  <main id="main" hidden>
+    <section class="map-wrap">
+      <div class="controls" role="group" aria-label="Flow direction">
+        <button data-dir="out" aria-pressed="true">Where people went</button>
+        <button data-dir="in" aria-pressed="false">Where people came from</button>
+      </div>
+      <svg id="map" role="img" aria-label="Map of net migration by province"></svg>
+      <div id="legend"></div>
+    </section>
+
+    <section class="side">
+      <h2 id="side-title">Net migration by province</h2>
+      <p class="hint" id="side-hint">People who moved in from other provinces, minus people who moved out.</p>
+      <div id="detail"></div>
+      <svg id="bars" role="img" aria-label="Bar chart of net migration by province"></svg>
+    </section>
+  </main>
+
+  <details id="table-wrap" hidden>
+    <summary>Table view</summary>
+    <table id="table"></table>
+  </details>
+
+  <section id="sources">
+    <h2>Where this comes from</h2>
+    <div id="dataset-meta"></div>
+    <h3>Publishers mapped so far</h3>
+    <ul id="publishers"></ul>
+  </section>
+  <div id="tooltip" role="status" hidden></div>
+</div>
+<script src="vendor/d3-7.9.0.min.js"></script>
+<script src="vendor/topojson-client-3.1.0.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

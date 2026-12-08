@@ -1,0 +1,30 @@
+{
+  "kosis_migration_od": {
+    "status": "NOT YET VERIFIED. tblId, itmId and the objL codes below are placeholders. Replace them with the values from the OpenAPI URL that KOSIS generates on the table's own page, then set status to 'verified on <date>'.",
+    "publisher": "Statistics Korea (KOSIS, kosis.kr)",
+    "title": "Internal migration: movers by province of origin and province of destination (국내인구이동통계, 전출지/전입지(시도)별 이동자수)",
+    "endpoint": "https://kosis.kr/openapi/Param/statisticsParameterData.do",
+    "params": {
+      "method": "getList",
+      "orgId": "101",
+      "tblId": "REPLACE_ME",
+      "itmId": "REPLACE_ME",
+      "objL1": "ALL",
+      "objL2": "ALL",
+      "prdSe": "Y",
+      "startPrdDe": "2025",
+      "endPrdDe": "2025",
+      "format": "json",
+      "jsonVD": "Y"
+    },
+    "fields": {
+      "origin": "C1_NM",
+      "destination": "C2_NM",
+      "value": "DT",
+      "period": "PRD_DE",
+      "unit": "UNIT_NM"
+    },
+    "fields_note": "Field names are my assumption about KOSIS's JSON response and must be checked against a real response.",
+    "output": "data/people/migration-od.json"
+  }
+}
