@@ -161,7 +161,7 @@
     document.getElementById("dataset-meta").innerHTML = `
       <p><b>${esc(m.title)}</b><br>
       Publisher: ${esc(m.publisher)}. Period: ${esc(m.period)}. Retrieved: ${esc(m.retrieved_at)}.<br>
-      <span class="muted">Request (key removed): <code>${esc(m.request)}</code></span></p>`;
+      <span class="muted">${m.how ? esc(m.how) + " Table page" : "Request (key removed)"}: <code>${esc(m.request)}</code></span></p>`;
   }
   function renderPublishers(list) {
     document.getElementById("publishers").innerHTML = list.map((p) => `

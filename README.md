@@ -38,6 +38,20 @@ saves KOSIS's answer unchanged in `data/raw/`, and writes the map's file to
 one is then chosen in `sources.json`. Whether KOSIS answers requests from GitHub's
 servers abroad is not yet known; if it does not, run the fetch locally.
 
+**The first run on GitHub (8 December 2026) timed out** reaching kosis.kr after 60
+seconds. One timeout does not prove KOSIS blocks GitHub's servers, but it is the
+likeliest reading. The other route needs no key and no local setup: download the
+table as CSV from its KOSIS page in a browser, then
+
+```bash
+python pipeline/import_kosis_csv.py kosis_migration_od downloaded.csv
+```
+
+It reads both layouts KOSIS offers (periods across the top, or one row per value)
+and both encodings, prints what it found, and stops if anything is unclear. It has
+been tested only on synthetic files shaped like my understanding of a KOSIS
+download, not yet on a real one.
+
 ## Run it
 
 ```bash
@@ -55,6 +69,7 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
 |---|---|
 | `index.html`, `app.js`, `style.css` | The page |
 | `pipeline/fetch_kosis.py` | Fetches one KOSIS table and writes a normalised flow file |
+| `pipeline/import_kosis_csv.py` | Reads a table downloaded by hand from the KOSIS site |
 | `pipeline/sources.json` | Which tables to fetch, and whether each is verified |
 | `pipeline/regions.py` | The 17 provinces and every name publishers use for them |
 | `data/catalog/publishers.json` | The publishers mapped so far: the "who publishes" half of the map |
