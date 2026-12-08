@@ -26,14 +26,17 @@
     b.textContent = "Synthetic test data. These numbers are made up to check the layout. They say nothing about Korea.";
   }
   renderMeta(data.meta);
+  document.getElementById("period").textContent = data.meta.period;
 
   // name -> key, from the one lookup the pipeline also uses
   const nameToKey = new Map();
   for (const [k, r] of Object.entries(regions)) r.names.forEach((n) => nameToKey.set(n, k));
+  // Regions the data actually reports. A merged region replaces its former parts.
+  const active = new Set(data.flows.flatMap((f) => [f.from, f.to]));
   const label = (k) => regions[k].en;
 
   // Totals per region. Moves within a province are counted apart from flows between provinces.
-  const stats = new Map(Object.keys(regions).map((k) => [k, { key: k, in: 0, out: 0, within: 0 }]));
+  const stats = new Map([...active].map((k) => [k, { key: k, in: 0, out: 0, within: 0 }]));
   for (const f of data.flows) {
     if (f.from === f.to) { stats.get(f.from).within += f.count; continue; }
     stats.get(f.from).out += f.count;
@@ -43,8 +46,15 @@
   const between = data.flows.filter((f) => f.from !== f.to);
 
   // ---- map ----
-  const geo = topojson.feature(topo, Object.values(topo.objects)[0]);
+  const topoObj = Object.values(topo.objects)[0];
+  const geo = topojson.feature(topo, topoObj);
   geo.features.forEach((f) => (f.properties.key = nameToKey.get(f.properties.name)));
+  for (const [k, r] of Object.entries(regions)) {
+    if (!r.parts || !active.has(k)) continue;
+    const parts = topoObj.geometries.filter((g) => r.parts.includes(nameToKey.get(g.properties.name)));
+    geo.features.push({ type: "Feature", properties: { key: k }, geometry: topojson.merge(topo, parts) });
+  }
+  geo.features = geo.features.filter((f) => active.has(f.properties.key));
   const W = 640, H = 720;
   const svg = d3.select("#map").attr("viewBox", `0 0 ${W} ${H}`);
   const projection = d3.geoMercator().fitExtent([[10, 10], [W - 10, H - 10]], geo);
@@ -77,7 +87,7 @@
     .text((f) => label(f.properties.key));
 
   document.getElementById("legend").innerHTML = `
-    <div>Net migration between provinces (${data.meta.unit || "people"}, ${data.meta.period})</div>
+    <div>Net migration between provinces (${data.meta.unit === "명" ? "people" : data.meta.unit || "people"}, ${data.meta.period})</div>
     <div class="bar" style="background:linear-gradient(90deg,${css("--loss")},${css("--neutral")},${css("--gain")})"></div>
     <div class="ends"><span>${fmtSigned(-maxAbs)} lost</span><span>0</span><span>${fmtSigned(maxAbs)} gained</span></div>`;
 
@@ -160,8 +170,10 @@
   function renderMeta(m) {
     document.getElementById("dataset-meta").innerHTML = `
       <p><b>${esc(m.title)}</b><br>
-      Publisher: ${esc(m.publisher)}. Period: ${esc(m.period)}. Retrieved: ${esc(m.retrieved_at)}.<br>
-      <span class="muted">Request (key removed): <code>${esc(m.request)}</code></span></p>`;
+      Publisher: ${esc(m.publisher)}. Measure: ${esc(m.item)}. Period: ${esc(m.period)}. Retrieved: ${esc(m.retrieved_at)}.<br>
+      ${m.totals_check ? esc(m.totals_check) + "<br>" : ""}
+      ${Object.entries(m.regions_merged || {}).map(([k, v]) => `${esc(regions[k].en)} (${esc(regions[k].ko)}): ${esc(v)}.<br>`).join("")}
+      <span class="muted">${m.how ? esc(m.how) + " Table page" : "Request (key removed)"}: <code>${esc(m.request)}</code></span></p>`;
   }
   function renderPublishers(list) {
     document.getElementById("publishers").innerHTML = list.map((p) => `

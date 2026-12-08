@@ -19,24 +19,37 @@ moved between each pair of South Korea's 17 provinces:
 - a "where this comes from" panel listing each publisher, its access terms, and
   when it was last checked.
 
-**Status: the page and the pipeline work on synthetic test data. No real data has
-been fetched yet.** Open `index.html?demo=1` to see the layout. Every number in
-demo mode is made up and the page says so.
+**Status: the page shows real data for one month, October 2026**, from Statistics
+Korea's table `DT_1B26003_A01`, downloaded by hand as CSV on 8 December 2026 (the
+file is kept unchanged in `data/raw/`). The flows add up exactly to the file's own
+national rows, for arrivals and for net migration in every region.
 
-### What is left before real data appears
+Read it with care:
 
-The table is set in [`pipeline/sources.json`](pipeline/sources.json): KOSIS
-`orgId=101`, `tblId=DT_1B26003_A01`. It has not been fetched yet.
+- **It is one month.** Moves are seasonal, so one month says little about a trend.
+  Annual data is the next thing to load.
+- **16 regions, not 17.** Gwangju and South Jeolla merged into 전남광주통합특별시 on
+  1 July 2026. KOSIS reports the merged region and leaves the two old rows at zero,
+  so the map joins their outlines. No official English name was found; the label
+  "Jeonnam-Gwangju" is ours.
+- `index.html?demo=1` still shows synthetic test numbers, labelled as such.
 
-1. Add the KOSIS API key as a repository secret named `KOSIS_API_KEY`
-   (Settings, Secrets and variables, Actions). Never commit it or paste it anywhere.
-2. Run the `Fetch people data (KOSIS)` workflow from the Actions tab.
+### Getting data
 
-The run prints what the table really holds (title, items, periods, region names),
-saves KOSIS's answer unchanged in `data/raw/`, and writes the map's file to
-`data/people/`. If the table holds several measures it stops and lists them, and
-one is then chosen in `sources.json`. Whether KOSIS answers requests from GitHub's
-servers abroad is not yet known; if it does not, run the fetch locally.
+The API route (`pipeline/fetch_kosis.py`, or the `Fetch people data (KOSIS)`
+workflow with a `KOSIS_API_KEY` secret) has not worked yet: the one run on GitHub
+(8 December 2026) timed out reaching kosis.kr after 60 seconds. One timeout does not
+prove KOSIS blocks GitHub's servers, but it is the likeliest reading.
+
+The route that works needs no key: download the table as CSV from
+[its KOSIS page](https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1B26003_A01), then
+
+```bash
+python pipeline/import_kosis_csv.py kosis_migration_od downloaded.csv --item 이동자수
+```
+
+It reads both layouts KOSIS offers and both encodings, prints what it found,
+cross-checks against the file's national rows, and stops if anything is unclear.
 
 ## Run it
 
@@ -55,11 +68,12 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
 |---|---|
 | `index.html`, `app.js`, `style.css` | The page |
 | `pipeline/fetch_kosis.py` | Fetches one KOSIS table and writes a normalised flow file |
+| `pipeline/import_kosis_csv.py` | Reads a table downloaded by hand from the KOSIS site |
 | `pipeline/sources.json` | Which tables to fetch, and whether each is verified |
 | `pipeline/regions.py` | The 17 provinces and every name publishers use for them |
 | `data/catalog/publishers.json` | The publishers mapped so far: the "who publishes" half of the map |
 | `data/geo/` | Province outlines (KOSTAT 2018, via southkorea/southkorea-maps) |
-| `data/people/` | Fetched data (empty until the first real fetch) |
+| `data/people/` | The flow file the page reads |
 | `data/raw/` | Each publisher's answer as received |
 | `tests/` | Tests and the synthetic fixture |
 
@@ -74,11 +88,12 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
     to Daegu in July 2023, so recent data will not match the 2018 outlines exactly
     there. I believe this is the only province-level boundary change since 2018, but
     have not confirmed it.
-  - The KOSIS response field names (`C1_NM`, `C2_NM`, `DT`, `PRD_DE`, `ITM_ID`) are an
-    assumption until the first real run, which prints the fields it received.
+  - The KOSIS API response field names (`C1_NM`, `C2_NM`, `DT`, `PRD_DE`, `ITM_ID`) are an
+    assumption: no API call has succeeded yet. The CSV route does not depend on them.
 
-## Next steps (only once step 1 works on real data)
+## Next steps
 
+0. Annual migration data and a period switcher, so one month is not read as a trend.
 1. Births and deaths by province, so each province's population becomes a stock
    with flows in and out.
 2. Cross-check migration against the Ministry of the Interior and Safety's

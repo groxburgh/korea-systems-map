@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from regions import region_key  # noqa: E402
+from regions import MERGED, region_key  # noqa: E402
 
 
 def load_source(name):
@@ -111,6 +111,7 @@ def normalise(raw, source):
         flows[(o, d)] = flows.get((o, d), 0) + count
     if len(periods) > 1:
         sys.exit(f"Expected one period, got {sorted(periods)}. Narrow startPrdDe/endPrdDe.")
+    flows, merged_note = resolve_merged(flows)
     return {
         "meta": {
             "title": source["title"],
@@ -123,10 +124,32 @@ def normalise(raw, source):
             "retrieved_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
             "rows_read": len(raw),
             "rows_skipped": skipped,
+            "regions_merged": merged_note,
             "status": source.get("status", ""),
         },
         "flows": [{"from": o, "to": d, "count": c} for (o, d), c in sorted(flows.items())],
     }
+
+
+def resolve_merged(flows):
+    """A publisher lists both a merged region and its former parts, with zeros
+    in whichever does not apply to the period. Keep the side that holds the
+    numbers. If both hold numbers the run stops, because adding them would
+    count people twice."""
+    notes = {}
+    for key, (_ko, _en, _al, parts, since) in MERGED.items():
+        def total(keys):
+            return sum(abs(c) for (o, d), c in flows.items() if o in keys or d in keys)
+        seen = lambda keys: any(o in keys or d in keys for (o, d) in flows)  # noqa: E731
+        whole, pieces = total({key}), total(set(parts))
+        if whole and pieces:
+            sys.exit(f"Both {key} and its parts {parts} hold non-zero values. Refusing to double count.")
+        drop = set(parts) if whole else {key}
+        if seen(drop) and seen({key} if whole else set(parts)):
+            notes[key] = (f"reported as one region (merged {since}); empty rows for {', '.join(parts)} dropped"
+                          if whole else f"reported as separate parts; empty rows for {key} dropped")
+        flows = {(o, d): c for (o, d), c in flows.items() if o not in drop and d not in drop}
+    return flows, notes
 
 
 def main():

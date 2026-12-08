@@ -63,6 +63,20 @@ class Normalise(unittest.TestCase):
     def test_describe_names_non_provinces(self):
         self.assertIn("not provinces: 전국", fetch_kosis.describe(RAW, SOURCE))
 
+    def test_merged_region_replaces_its_empty_parts(self):
+        rows = [dict(r, DT="0") if {r["C1_NM"], r["C2_NM"]} & {"광주광역시", "전라남도"} else r for r in RAW]
+        rows.append(dict(RAW[0], C1_NM="전남광주통합특별시", C2_NM="서울특별시", DT="7"))
+        data = fetch_kosis.normalise(rows, SOURCE)
+        keys = {k for f in data["flows"] for k in (f["from"], f["to"])}
+        self.assertIn("jeonnam_gwangju", keys)
+        self.assertFalse(keys & {"gwangju", "jeonnam"})
+        self.assertIn("jeonnam_gwangju", data["meta"]["regions_merged"])
+
+    def test_merged_region_and_parts_both_non_zero_stop(self):
+        rows = RAW + [dict(RAW[0], C1_NM="전남광주통합특별시", C2_NM="서울특별시", DT="7")]
+        with self.assertRaises(SystemExit):
+            fetch_kosis.normalise(rows, SOURCE)
+
     def test_two_periods_stop(self):
         rows = RAW[:2] + [dict(RAW[2], PRD_DE="2098")]
         with self.assertRaises(SystemExit):
