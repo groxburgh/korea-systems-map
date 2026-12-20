@@ -20,8 +20,8 @@
     ],
     "access": "OpenAPI 'Regional population movement status' (지역별 인구이동 현황), from resident registration. Needs a data.go.kr service key. Monthly from 2022-10, three months per request.",
     "terms": "Listed as '이용허락범위 제한 없음' (no restriction on scope of use).",
-    "used_here": "Not yet. A candidate cross-check for KOSIS.",
-    "checked": "2026-12-08, from the dataset page; not yet called."
+    "used_here": "Two monthly files by administrative dong, month ending 2026-11-30: resident population by sex and age (data.go.kr 15097972) and one-person registrations by sex and age (15097973). Kept unchanged in data/raw/. The migration API (15108093) is not yet used; it remains a candidate cross-check for KOSIS.",
+    "checked": "2026-12-20: both files downloaded from data.go.kr without logging in; every row's ages add up to its total and both files cover the same 3,620 dongs. 2026-12-08: migration API page read, not yet called."
   },
   {
     "name": "Statistics Korea boundary data (센서스용 행정구역경계), via southkorea/southkorea-maps",
@@ -42,5 +42,14 @@
     "terms": "Not checked yet.",
     "used_here": "Not yet. Planned for the money layer.",
     "checked": "Not checked."
+  },
+  {
+    "name": "Overture Maps Foundation, transportation theme (from OpenStreetMap)",
+    "url": "https://docs.overturemaps.org/",
+    "flows": [],
+    "access": "Public GeoParquet files on Amazon S3 (overturemaps-us-west-2), no account. Read by bounding box with pyarrow.",
+    "terms": "Not yet read here. From memory, the transportation theme carries OpenStreetMap's ODbL licence; confirm before publishing derived maps.",
+    "used_here": "Not yet in the page. Release 2026-12-16.0 read for the Naksan hillside to see whether stairs and footpaths are mapped.",
+    "checked": "2026-12-20: 2,771 segments read for the box 37.570-37.592 N, 126.998-127.022 E; all list OpenStreetMap as their source."
   }
 ]

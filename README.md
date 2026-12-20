@@ -77,9 +77,10 @@ topojson-client 3.1.0, vendored in `vendor/` with their ISC licences.
 | `pipeline/import_kosis_csv.py` | Reads a table downloaded by hand from the KOSIS site |
 | `pipeline/sources.json` | Which tables to fetch, and whether each is verified |
 | `pipeline/regions.py` | The 17 provinces and every name publishers use for them |
+| `pipeline/older_alone_by_dong.py` | Older residents, and those registered as living alone, for every dong (see [docs/goal.md](docs/goal.md)) |
 | `data/catalog/publishers.json` | The publishers mapped so far: the "who publishes" half of the map |
 | `data/geo/` | Province outlines (KOSTAT 2018, via southkorea/southkorea-maps) |
-| `data/people/` | The flow file the page reads |
+| `data/people/` | The flow file the page reads; `older-alone-by-dong.json` for the new goal |
 | `data/raw/` | Each publisher's answer as received |
 | `tests/` | Tests and the synthetic fixture |
 

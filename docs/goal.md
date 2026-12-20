@@ -36,11 +36,11 @@ an individual. Each comes only after the first version works.
 
 | # | Assumption | State on 20 Dec 2026 |
 |---|---|---|
-| 1 | The walking network includes the hillside's stairs and alleys | **Untested. The biggest risk.** OpenStreetMap and Seoul's footpath network both exist. |
+| 1 | The walking network includes the hillside's stairs and alleys | **Partly answered.** OpenStreetMap (via Overture) has 158 stair segments and 136 alleys around Naksan; completeness unknown. Still the biggest risk. |
 | 2 | Elevation data is fine enough for short, steep alleys | **Doubtful.** Copernicus 30 m is likely too coarse; the national (NGII) model's resolution is unconfirmed. |
 | 3 | Clinic locations and specialties are published | The national HIRA list exists; coordinates and a specialty field in the file are not yet confirmed. |
 | 4 | Walking speed by age, and how slope slows it, can be sourced | Not chosen. No speed goes into the map until it comes from a named study. |
-| 5 | Older people living alone can be counted for the area | Yes, by dong, monthly, from the resident register. Registration overstates living alone. |
+| 5 | Older people living alone can be counted for the area | **Yes.** 3,654 of 11,108 residents aged 65+ (32.9%) in the five dongs are registered as living alone (Nov 2026). Registration overstates this, by about 1.4 times nationally. |
 
 Details and sources: [data-check.md](data-check.md).
 
