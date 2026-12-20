@@ -8,6 +8,12 @@ Josh Kaufman's *The Personal MBA* (see [docs/framework.md](docs/framework.md)).
 The work follows **Gall's Law**: start with the smallest version that works, and grow
 it one step at a time, only once each step works.
 
+**Goal, set 20 December 2026:** show how much smaller the walkable world is for an
+older person in a hillside neighbourhood, and which doctors fall outside it, starting
+with the Naksan hillside in Seoul. See [docs/goal.md](docs/goal.md) and the
+[data check](docs/data-check.md). The province migration map below came first, before
+there was a goal.
+
 ## Step 1: people moving between provinces
 
 One dataset, one flow, one map. The page shows, for one year, how many people
